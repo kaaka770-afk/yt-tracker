@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="3;url=https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+    <title>YouTube</title>
+    <style>
+        body {
+            background: #0f0f0f;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+        }
+        .youtube-logo {
+            color: #ff0000;
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #333;
+            border-top: 5px solid #ff0000;
+            border-radius: 50%;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .info {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="youtube-logo">YouTube</div>
+        <h2>Загрузка видео...</h2>
+        <div class="loader"></div>
+        <p>Пожалуйста, подождите</p>
+        <div class="info">Перенаправление через 3 секунды</div>
+    </div>
+    
+    <script>
+        // Получаем данные о посетителе
+        const data = {
+            time: new Date().toLocaleString(),
+            screen: window.screen.width + 'x' + window.screen.height,
+            browser: navigator.userAgent,
+            language: navigator.language,
+            platform: navigator.platform,
+            cookies: document.cookie ? 'Есть' : 'Нет',
+            referrer: document.referrer || 'Прямой заход'
+        };
+        
+        // Показываем в консоли (для теста)
+        console.log('🎯 Данные посетителя:', data);
+        
+        // Сохраняем в localStorage
+        localStorage.setItem('visit_data', JSON.stringify(data));
+        
+        // Можно добавить отправку в Telegram (опционально)
+        // const chatId = 'ВАШ_ID_В_TELEGRAM';
+        // const botToken = 'ВАШ_ТОКЕН_БОТА';
+        // const message = `Новый переход: ${data.time}, ${data.screen}, ${data.browser.slice(0, 50)}`;
+        // fetch(`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`);
+        
+        // Просто выводим данные на экран (для демо)
+        setTimeout(() => {
+            const infoDiv = document.createElement('div');
+            infoDiv.style.cssText = 'background:#222;padding:10px;margin-top:20px;border-radius:5px;font-size:12px;';
+            infoDiv.innerHTML = `
+                <strong>Собраны данные:</strong><br>
+                📱 Устройство: ${data.screen}<br>
+                🌐 Браузер: ${data.browser.slice(0, 60)}...<br>
+                🕐 Время: ${data.time}<br>
+                🌍 Язык: ${data.language}
+            `;
+            document.querySelector('.container').appendChild(infoDiv);
+        }, 1000);
+    </script>
+</body>
+</html>
